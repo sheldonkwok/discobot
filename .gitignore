@@ -1,7 +1,3 @@
-node_modules
-lib
-*.mp3
-*.swp
-dist
+.env
 .envrc
-dotenv
+target

@@ -1,0 +1,9 @@
+# See https://fly.io/docs/reference/configuration/ for information about how to use this file.
+
+app = "discobot"
+primary_region = "sjc"
+
+[build]
+
+[deploy]
+  strategy = "immediate"
