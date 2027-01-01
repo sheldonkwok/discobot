@@ -1,31 +1,14 @@
-# build stage
-FROM node:18 as build
-
-RUN apt-get update && apt-get install -y libopus-dev
+FROM rust:slim AS builder
 
 WORKDIR /opt/app
-COPY package.json package-lock.json ./
-RUN npm ci
 
-COPY tsconfig.json ./
-COPY src src 
+COPY Cargo.toml Cargo.lock ./
+COPY src/ ./src/
 
+RUN cargo build --release
 
-RUN npm run build && \
-    npm prune --production
+FROM debian:bookworm-slim
 
-# run stage
-FROM node:18
+COPY --from=builder /opt/app/target/release/discobot /usr/local/bin/discobot
 
-RUN apt-get update && apt-get install -y libopus-dev ffmpeg 
-
-USER node
-WORKDIR /opt/app
-
-RUN mkdir /tmp/discoCache
-
-COPY --from=build /opt/app/node_modules node_modules
-COPY --from=build /opt/app/dist dist
-COPY . .
-
-ENTRYPOINT ["node", "dist/app.js"]
+CMD ["discobot"]
