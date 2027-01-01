@@ -1,0 +1,11 @@
+{
+  "verify-rust": {
+    "Stop": [
+      {
+        "type": "command",
+        "command": "./hooks/verify.sh",
+        "timeout": 120
+      }
+    ]
+  }
+}

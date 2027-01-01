@@ -1,5 +1,6 @@
 target
 .git
+.agents
 .env
 .env.*
 .envrc

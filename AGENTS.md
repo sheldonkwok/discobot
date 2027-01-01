@@ -8,18 +8,14 @@
 - `src/fixer.rs` — Pure URL extraction and rewriting for Twitter/X, TikTok, and Instagram (preserving `||spoiler||` tags) with `#[cfg(test)]` unit tests.
 - `Dockerfile` & `docker-compose.yaml` — Multi-stage Rust build (`rust:slim` → `debian:bookworm-slim`). Keep `serenity` on `rustls_backend` (with `default-features = false`) so the runtime image does not need OpenSSL or system CA packages.
 - `fly.toml`, `Makefile`, `.github/workflows/deploy.yml` — Fly.io deployment targeting `master`.
+- `.agents/hooks.json` & `.agents/hooks/verify.sh` — Antigravity `Stop` hook that automatically runs `cargo test` and `cargo clippy --all-targets -- -D warnings` before finishing a turn whenever Rust or Cargo files have uncommitted changes.
 
 ## Commands
 
-Run before committing any code change:
+Verification (`cargo test` and `cargo clippy --all-targets -- -D warnings`) runs automatically via the `.agents/hooks.json` `Stop` hook when Rust/Cargo files are modified. Useful manual commands:
 
-```bash
-cargo test
-cargo clippy --all-targets
-```
-
-Other useful commands:
-
+- `cargo test` — run unit tests
+- `cargo clippy --all-targets -- -D warnings` — run Clippy lints
 - `cargo fmt` — format Rust code
 - `cargo run` — run locally (requires `DISCORD_TOKEN`)
 - `make deploy` — manual Fly.io deploy (`fly deploy --ha=false`)
